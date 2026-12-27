@@ -6,9 +6,15 @@
 
 Um binário. Sem runtime, sem instalador, sem driver.
 
-<img src="docs/rakes.gif" alt="Rakes rodando: extrai usuário e senha salvos do Chrome e do Edge" width="820">
+![Windows](https://img.shields.io/badge/OS-Windows-0078D4?style=flat-square&logo=windows)
+![Rust](https://img.shields.io/badge/Made%20with-Rust-orange?style=flat-square&logo=rust)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+
+<img src="docs/rakes.gif" alt="Rakes rodando exemplo: extrai usuário e senha salvos do Chrome e do Edge" width="760">
 
 </div>
+
+### Preview
 
 ```console
 $ rakes
@@ -22,44 +28,43 @@ Roda na máquina do usuário logado e imprime o que o navegador guardou.
 
 ---
 
-## 📑 Índice
+### 📑 Índice
 
-- [Como funciona](#-como-funciona)
-- [Instalação](#-instalação)
-- [Uso](#-uso)
-- [Opções](#-opções)
-- [Perfil de outra máquina](#-perfil-de-outra-máquina)
-- [Navegadores](#-navegadores)
-- [Limitações](#️-limitações)
-- [Roadmap](#️-roadmap)
-- [Aviso](#️-aviso)
-- [Licença](#-licença)
+| | |
+|:---|:---|
+| ⚙️ [Como funciona](#-como-funciona) | 📦 [Instalação](#-instalação) |
+| 🚀 [Uso](#-uso) | 🚩 [Opções](#-opções) |
+| 💻 [Perfil de outra máquina](#-perfil-de-outra-máquina) | 🌐 [Navegadores](#-navegadores) |
+| ⚠️ [Limitações](#️-limitações) | 🗺️ [Roadmap](#️-roadmap) |
+| ⚖️ [Aviso](#️-aviso) | 📄 [Licença](#-licença) |
 
 ---
 
-## ⚙️ Como funciona
+### ⚙️ Como funciona
 
 Nada de hook, injeção ou driver. São quatro passos:
 
-1. Copia o SQLite `Login Data` do perfil (o arquivo fica travado pelo navegador, por isso a cópia).
-2. Lê `Local State` e decodifica `os_crypt.encrypted_key` de base64.
-3. Remove o prefixo `DPAPI` e chama `CryptUnprotectData` — o Windows entrega a chave AES-256 porque o processo roda como o usuário.
-4. Para cada blob: `v10`/`v11` são AES-256-GCM (nonce de 12 bytes após o prefixo), o restante é DPAPI legado.
+| Etapa | Processo |
+|:---:|:---|
+| `01` | Copia o SQLite `Login Data` do perfil (o arquivo fica travado pelo navegador, por isso a cópia). |
+| `02` | Lê `Local State` e decodifica `os_crypt.encrypted_key` de base64. |
+| `03` | Remove o prefixo `DPAPI` e chama `CryptUnprotectData` — o Windows entrega a chave AES-256 porque o processo roda como o usuário. |
+| `04` | Para cada blob: `v10`/`v11` são AES-256-GCM (nonce de 12 bytes após o prefixo), o restante é DPAPI legado. |
 
 > O ponto central: a proteção é do usuário, não do navegador. Se você executa como ele, você lê tudo.
 
 ---
 
-## 📦 Instalação
+### 📦 Instalação
 
-### A partir do código
+**A partir do código**
 
 ```console
 $ cargo build --release
 $ .\target\release\rakes.exe
 ```
 
-### Build sem rastro de caminho no binário
+**Build sem rastro de caminho no binário**
 
 O `--remap-path-prefix` troca o caminho do seu `%USERPROFILE%` por `/build` dentro do executável, para não vazar a estrutura de diretórios de quem compilou:
 
@@ -67,17 +72,15 @@ O `--remap-path-prefix` troca o caminho do seu `%USERPROFILE%` por `/build` dent
 $env:RUSTFLAGS="--remap-path-prefix=$env:USERPROFILE=/build"; cargo build --release
 ```
 
-### Requisitos
+**Requisitos**
 
-| Componente | Requisito |
-|:---|:---|
-| Sistema | Windows 10 ou 11 |
-| Permissão | Usuário comum — sem elevação |
-| Runtime | Nenhum. Sem DLL, sem .NET, sem Python |
+| Sistema | Permissão | Runtime |
+|:---|:---|:---|
+| Windows 10 ou 11 | Usuário comum — sem elevação | Nenhum. Sem DLL, sem .NET, sem Python |
 
 ---
 
-## 🚀 Uso
+### 🚀 Uso
 
 ```console
 $ rakes
@@ -85,7 +88,7 @@ $ rakes
 
 Lista as credenciais salvas em todos os perfis dos navegadores suportados.
 
-### Saída estruturada, para encaixar em pipeline
+**Saída estruturada, para encaixar em pipeline:**
 
 ```console
 $ rakes --json
@@ -106,7 +109,7 @@ $ rakes --json
 
 ---
 
-## 🚩 Opções
+### 🚩 Opções
 
 | Flag | Efeito |
 |:---|:---|
@@ -118,7 +121,7 @@ $ rakes --json
 
 ---
 
-## 💻 Perfil de outra máquina
+### 💻 Perfil de outra máquina
 
 ```console
 $ robocopy "%LOCALAPPDATA%\Google\Chrome\User Data" C:\dump /E
@@ -129,7 +132,7 @@ A chave é DPAPI do usuário original, então copiar o User Data sozinho não ba
 
 ---
 
-## 🌐 Navegadores
+### 🌐 Navegadores
 
 | Status | Navegador | Motor |
 |:---:|:---|:---|
@@ -143,7 +146,7 @@ A chave é DPAPI do usuário original, então copiar o User Data sozinho não ba
 
 ---
 
-## ⚠️ Limitações
+### ⚠️ Limitações
 
 - **v20 (app-bound, Chrome 127+):** depende do serviço de elevação do navegador. Se o navegador estiver fechado ou o contrato COM mudar, cai. Use `--all` para ver o que ficou de fora.
 - **Firefox não é suportado:** usa NSS (`key4.db` + `logins.json`), mecanismo diferente.
@@ -153,29 +156,31 @@ A chave é DPAPI do usuário original, então copiar o User Data sozinho não ba
 
 ---
 
-## 🗺️ Roadmap
+### 🗺️ Roadmap
 
-- [ ] Firefox (`key4.db`, AES-CBC com chave derivada)
-- [ ] Exportar cookies (`Network/Cookies`, mesma cripto)
-- [ ] Dump de `Web Data` (cartão, autofill)
-- [ ] Modo `--stealth`: apagar binário e limpar rastro
+| Status | Recurso |
+|:---:|:---|
+| ⬜ | Firefox (`key4.db`, AES-CBC com chave derivada) |
+| ⬜ | Exportar cookies (`Network/Cookies`, mesma cripto) |
+| ⬜ | Dump de `Web Data` (cartão, autofill) |
+| ⬜ | Modo `--stealth`: apagar binário e limpar rastro |
 
 ---
 
-## ⚖️ Aviso
+### ⚖️ Aviso
 
 Uso educacional. Rode na própria máquina primeiro; os dados não saem dela.
 
----
+### 📄 Licença
 
-## 📄 Licença
-
-MIT.
+**MIT**
 
 ---
 
 <div align="center">
 
-<sub>Feito em Rust. Nenhum byte sai da máquina.</sub>
+**Feito em Rust.**
+
+<sub>Nenhum byte sai da máquina.</sub>
 
 </div>

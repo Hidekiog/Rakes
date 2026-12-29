@@ -1,18 +1,23 @@
 [package]
-name = "Rakes"
+name = "rakes"
 version = "0.1.0"
 edition = "2021"
-description = "Extrai credenciais salvas de navegadores Chromium no Windows"
+description = "Extrai credenciais salvas de navegadores no Windows"
 license = "MIT"
+keywords = ["credentials", "dpapi", "chromium", "firefox", "windows"]
+categories = ["command-line-utilities"]
 
 [dependencies]
-anyhow = "1"
 aes-gcm = "0.10"
+anyhow = "1"
 base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc"] }
 chrono = "0.4"
 clap = { version = "4", features = ["derive"] }
+des = "0.8"
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde_json = "1"
+sha1 = "0.10"
 tempfile = "3"
 windows = { version = "0.58", features = [
     "Win32_Foundation",
@@ -24,4 +29,5 @@ windows = { version = "0.58", features = [
 opt-level = "z"
 lto = true
 codegen-units = 1
+panic = "abort"
 strip = true

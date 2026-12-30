@@ -1,10 +1,12 @@
 [package]
 name = "rakes"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Extrai credenciais salvas de navegadores no Windows"
+rust-version = "1.82"
+description = "Extrai credenciais e cookies de navegadores no Windows"
 license = "MIT"
-keywords = ["credentials", "dpapi", "chromium", "firefox", "windows"]
+repository = "https://github.com/USUARIO/rakes"
+keywords = ["credentials", "cookies", "dpapi", "chromium", "firefox"]
 categories = ["command-line-utilities"]
 
 [dependencies]
@@ -18,6 +20,7 @@ des = "0.8"
 rusqlite = { version = "0.32", features = ["bundled"] }
 serde_json = "1"
 sha1 = "0.10"
+sha2 = "0.10"
 tempfile = "3"
 windows = { version = "0.58", features = [
     "Win32_Foundation",

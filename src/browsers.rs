@@ -41,7 +41,7 @@ fn profiles_in(browser: &'static str, clsid: Option<GUID>, user_data: PathBuf) -
     }
 
     for dir in candidates {
-        if dir.join("Login Data").exists() {
+        if dir.join("Login Data").exists() || dir.join("Network").join("Cookies").exists() {
             out.push(Profile {
                 browser,
                 clsid,

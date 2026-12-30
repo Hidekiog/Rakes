@@ -1,5 +1,5 @@
 /target
 *.pdb
 dump/
-*.csv
+cookies.txt
 *.jsonl

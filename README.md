@@ -160,7 +160,7 @@ A chave é DPAPI do usuário original, então copiar o User Data sozinho não ba
 
 | Status | Recurso |
 |:---:|:---|
-| ⬜ | Firefox (`key4.db`, AES-CBC com chave derivada) |
+| ✅ | Firefox (`key4.db`, AES-CBC com chave derivada) |
 | ⬜ | Exportar cookies (`Network/Cookies`, mesma cripto) |
 | ⬜ | Dump de `Web Data` (cartão, autofill) |
 | ⬜ | Modo `--stealth`: apagar binário e limpar rastro |

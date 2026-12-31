@@ -5,6 +5,7 @@ mod crypto;
 mod db;
 mod elevator;
 mod firefox;
+mod webdata;
 
 use std::path::PathBuf;
 
@@ -18,7 +19,7 @@ use crate::browsers::Profile;
 #[command(
     name = "rakes",
     version,
-    about = "Extrai credenciais e cookies de navegadores no Windows"
+    about = "Extrai credenciais, cookies e dados de preenchimento de navegadores no Windows"
 )]
 pub struct Cli {
     /// Diretório "User Data" de um perfil copiado de outra máquina
@@ -44,6 +45,14 @@ pub struct Cli {
     /// Grava os cookies em formato Netscape no caminho informado
     #[arg(long)]
     pub out: Option<PathBuf>,
+
+    /// Dump de Web Data (cartões e endereços)
+    #[arg(long)]
+    pub webdata: bool,
+
+    /// Mostra o número completo do cartão
+    #[arg(long)]
+    pub full: bool,
 
     /// Senha mestra do Firefox (vazio se não houver)
     #[arg(long)]
@@ -202,6 +211,17 @@ fn main() -> Result<()> {
         );
     }
 
+    if cli.webdata {
+        return webdata::run(
+            cli.user_data.as_ref(),
+            forced.as_ref(),
+            cli.no_elevated,
+            cli.all,
+            cli.full,
+            cli.json,
+        );
+    }
+
     let found = if cli.firefox {
         collect_firefox(&cli)?
     } else {
@@ -266,7 +286,7 @@ fn main() -> Result<()> {
         );
     }
 
-    eprintln!("[+] {} credential(is)", found.len());
+    eprintln!("[+] {} credencial(is)", found.len());
     Ok(())
 }
 

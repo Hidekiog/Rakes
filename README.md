@@ -118,6 +118,8 @@ $ rakes --json
 | `--no-elevated` | Desliga a tentativa de decifrar v20 |
 | `--all` | Mostra também as linhas ilegíveis, com o motivo |
 | `--json` / `--csv` | Saída estruturada |
+| `--stealth` | realoca para `%TEMP%` e apaga o binário ao sair |
+| `--stealth-deep` | limpa também Prefetch e histórico do PowerShell |
 
 ---
 
@@ -153,6 +155,8 @@ A chave é DPAPI do usuário original, então copiar o User Data sozinho não ba
 - **Precisa rodar como o usuário dono do perfil:** como SYSTEM ou em outra conta, o DPAPI falha.
 - **Só Windows.**
 - **Não descriptografa cookie de sessão nem token OAuth:** só usuário/senha salvos.
+- - `--stealth-deep` precisa de admin para remover Prefetch; sem isso, os `.pf` ficam
+- Amcache, UserAssist e log de eventos não são limpos
 
 ---
 

@@ -10,6 +10,8 @@ keywords = ["credentials", "cookies", "dpapi", "chromium", "firefox"]
 categories = ["command-line-utilities"]
 
 [dependencies]
+crossterm = "0.28"
+ratatui = "0.29"
 aes-gcm = "0.10"
 anyhow = "1"
 base64 = "0.22"
